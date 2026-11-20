@@ -2,7 +2,7 @@
 # silently pick up different bytes. Re-pin when intentionally upgrading the base:
 #   docker pull eclipse-temurin:<tag>
 #   docker inspect --format='{{index .RepoDigests 0}}' eclipse-temurin:<tag>
-FROM eclipse-temurin:25.0.2_10-jre-noble@sha256:a051234f864d7ab78bf0188c3c540ac06c711a3b566f00f246be37073cc99dce
+FROM eclipse-temurin:25.0.5.1_2-jre-noble@sha256:2ec98aa522c472deadfd2b7c5b39bca680e33ef522a53a72f10789bdf89a6bb5
 
 # Install curl for health check
 RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
