@@ -9,6 +9,7 @@ public record ProcedureRequest(
         @Size(max = 2000) String description,
         @NotBlank @Size(max = 4000) String steps,
         @Size(max = 500) String requiredTools,
-        @Min(1) int intervalDays
+        @Min(1) int intervalDays,
+        Boolean active
 ) {
 }

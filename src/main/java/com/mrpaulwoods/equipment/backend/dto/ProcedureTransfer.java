@@ -20,6 +20,7 @@ public record ProcedureTransfer(
         @NotBlank @Size(max = 4000) String steps,
         @Size(max = 500) String requiredTools,
         @NotNull @Min(1) Integer intervalDays,
-        List<@Valid PerformTransfer> history
+        List<@Valid PerformTransfer> history,
+        Boolean active
 ) {
 }

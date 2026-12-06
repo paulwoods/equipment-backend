@@ -76,34 +76,34 @@ class DtoValidationTest {
 
     @Test
     void procedureRequest_valid_noViolations() {
-        ProcedureRequest req = new ProcedureRequest("Oil Change", "Desc", "Step 1", "Wrench", 30);
+        ProcedureRequest req = new ProcedureRequest("Oil Change", "Desc", "Step 1", "Wrench", 30, null);
         assertThat(validator.validate(req)).isEmpty();
     }
 
     @Test
     void procedureRequest_blankName_violation() {
-        ProcedureRequest req = new ProcedureRequest("", "Desc", "Step 1", "Wrench", 30);
+        ProcedureRequest req = new ProcedureRequest("", "Desc", "Step 1", "Wrench", 30, null);
         Set<ConstraintViolation<ProcedureRequest>> violations = validator.validate(req);
         assertThat(violations).anyMatch(v -> v.getPropertyPath().toString().equals("name"));
     }
 
     @Test
     void procedureRequest_blankSteps_violation() {
-        ProcedureRequest req = new ProcedureRequest("Oil Change", "Desc", "", "Wrench", 30);
+        ProcedureRequest req = new ProcedureRequest("Oil Change", "Desc", "", "Wrench", 30, null);
         Set<ConstraintViolation<ProcedureRequest>> violations = validator.validate(req);
         assertThat(violations).anyMatch(v -> v.getPropertyPath().toString().equals("steps"));
     }
 
     @Test
     void procedureRequest_zeroIntervalDays_violation() {
-        ProcedureRequest req = new ProcedureRequest("Oil Change", "Desc", "Step 1", "Wrench", 0);
+        ProcedureRequest req = new ProcedureRequest("Oil Change", "Desc", "Step 1", "Wrench", 0, null);
         Set<ConstraintViolation<ProcedureRequest>> violations = validator.validate(req);
         assertThat(violations).anyMatch(v -> v.getPropertyPath().toString().equals("intervalDays"));
     }
 
     @Test
     void procedureRequest_negativeIntervalDays_violation() {
-        ProcedureRequest req = new ProcedureRequest("Oil Change", "Desc", "Step 1", "Wrench", -5);
+        ProcedureRequest req = new ProcedureRequest("Oil Change", "Desc", "Step 1", "Wrench", -5, null);
         Set<ConstraintViolation<ProcedureRequest>> violations = validator.validate(req);
         assertThat(violations).anyMatch(v -> v.getPropertyPath().toString().equals("intervalDays"));
     }

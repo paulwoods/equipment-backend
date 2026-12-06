@@ -8,6 +8,7 @@ public record ProcedureResponse(
         String description,
         String steps,
         String requiredTools,
-        int intervalDays
+        int intervalDays,
+        boolean active
 ) {
 }

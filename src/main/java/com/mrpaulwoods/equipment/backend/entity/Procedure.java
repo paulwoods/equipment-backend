@@ -36,6 +36,9 @@ public class Procedure extends UuidEntity {
     @Column(nullable = false)
     private int intervalDays;
 
+    @Column(nullable = false)
+    private boolean active = true;
+
     @Version
     @Column(nullable = false)
     private long version;

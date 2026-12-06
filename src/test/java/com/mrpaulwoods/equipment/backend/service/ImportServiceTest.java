@@ -68,7 +68,7 @@ class ImportServiceTest {
     void importEquipment_withValidData_returnsCorrectCounts() throws Exception {
         PerformTransfer perf = new PerformTransfer("old-perf-id", LocalDate.of(2025, 1, 1), "Done");
         ProcedureTransfer proc = new ProcedureTransfer(
-                "p1", "Clean Fans", null, "1. Blow", null, 90, List.of(perf));
+                "p1", "Clean Fans", null, "1. Blow", null, 90, List.of(perf), null);
         EquipmentTransfer item = new EquipmentTransfer(
                 "e1", "Dell", "G15", null, null, null,
                 EquipmentStatus.ACTIVE, null, LocalDate.of(2020, 1, 1), List.of(proc));
@@ -207,7 +207,7 @@ class ImportServiceTest {
     @Test
     void validate_missingProcedureName_throwsException() {
         ProcedureTransfer proc = new ProcedureTransfer(
-                "p1", null, null, "steps", null, 90, List.of());
+                "p1", null, null, "steps", null, 90, List.of(), null);
         EquipmentTransfer item = new EquipmentTransfer(
                 "e1", "Dell", "G15", null, null, null,
                 EquipmentStatus.ACTIVE, null, LocalDate.of(2020, 1, 1), List.of(proc));
@@ -220,7 +220,7 @@ class ImportServiceTest {
     @Test
     void validate_missingProcedureSteps_throwsException() {
         ProcedureTransfer proc = new ProcedureTransfer(
-                "p1", "Clean", null, null, null, 90, List.of());
+                "p1", "Clean", null, null, null, 90, List.of(), null);
         EquipmentTransfer item = new EquipmentTransfer(
                 "e1", "Dell", "G15", null, null, null,
                 EquipmentStatus.ACTIVE, null, LocalDate.of(2020, 1, 1), List.of(proc));
@@ -233,7 +233,7 @@ class ImportServiceTest {
     @Test
     void validate_nullIntervalDays_throwsException() {
         ProcedureTransfer proc = new ProcedureTransfer(
-                "p1", "Clean", null, "steps", null, null, List.of());
+                "p1", "Clean", null, "steps", null, null, List.of(), null);
         EquipmentTransfer item = new EquipmentTransfer(
                 "e1", "Dell", "G15", null, null, null,
                 EquipmentStatus.ACTIVE, null, LocalDate.of(2020, 1, 1), List.of(proc));
@@ -246,7 +246,7 @@ class ImportServiceTest {
     @Test
     void validate_zeroIntervalDays_throwsException() {
         ProcedureTransfer proc = new ProcedureTransfer(
-                "p1", "Clean", null, "steps", null, 0, List.of());
+                "p1", "Clean", null, "steps", null, 0, List.of(), null);
         EquipmentTransfer item = new EquipmentTransfer(
                 "e1", "Dell", "G15", null, null, null,
                 EquipmentStatus.ACTIVE, null, LocalDate.of(2020, 1, 1), List.of(proc));

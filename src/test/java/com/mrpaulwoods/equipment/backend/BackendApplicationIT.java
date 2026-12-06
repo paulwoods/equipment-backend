@@ -110,6 +110,7 @@ class BackendApplicationIT {
         assertThat(equipment.procedures()).hasSize(1);
         ProcedureTransfer procedure = equipment.procedures().getFirst();
         assertThat(procedure.name()).isEqualTo("Oil change");
+        assertThat(procedure.active()).isTrue(); // import file without "active" means active
         assertThat(procedure.history()).hasSize(1);
         assertThat(procedure.history().getFirst().date()).isEqualTo(LocalDate.of(2024, 6, 1));
     }
@@ -130,7 +131,7 @@ class BackendApplicationIT {
     private ImportResult importSampleEquipment() {
         var perform = new PerformTransfer(null, LocalDate.of(2024, 6, 1), "Done");
         var procedure = new ProcedureTransfer(
-                null, "Oil change", null, "Drain and refill", null, 90, List.of(perform));
+                null, "Oil change", null, "Drain and refill", null, 90, List.of(perform), null);
         var equipment = new EquipmentTransfer(
                 null, "Acme", "X100", "SN-001", null, null,
                 EquipmentStatus.ACTIVE, null, LocalDate.of(2024, 1, 15), List.of(procedure));

@@ -80,6 +80,25 @@ class DashboardServiceTest {
     }
 
     @Test
+    void getDashboardItems_excludesDisabledProceduresAndDecommissionedEquipment() {
+        Procedure kept = procedureWithHistory(UUID.randomUUID(), "Kept", 30, null);
+        Procedure disabled = procedureWithHistory(UUID.randomUUID(), "Disabled", 30, null);
+        disabled.setActive(false);
+        equipment.setProcedures(List.of(kept, disabled));
+
+        Equipment retired = new Equipment();
+        retired.setId(UUID.randomUUID());
+        retired.setStatus(EquipmentStatus.DECOMMISSIONED);
+        retired.setProcedures(List.of(procedureWithHistory(UUID.randomUUID(), "Retired", 30, null)));
+
+        when(procedureRepository.findAllWithHistory()).thenReturn(List.of());
+        when(equipmentRepository.findAllWithProcedures()).thenReturn(List.of(equipment, retired));
+
+        assertThat(dashboardService.getDashboardItems())
+                .extracting(DashboardItem::procedureName).containsExactly("Kept");
+    }
+
+    @Test
     void getDashboardItems_withNoHistory_statusIsNoHistory() {
         Procedure proc = procedureWithHistory(UUID.randomUUID(), "Oil Change", 30, null);
         equipment.setProcedures(List.of(proc));

@@ -58,7 +58,7 @@ class ProcedureServiceTest {
     }
 
     private ProcedureRequest sampleRequest() {
-        return new ProcedureRequest("Oil Change", "Desc", "Step 1", "Wrench", 30);
+        return new ProcedureRequest("Oil Change", "Desc", "Step 1", "Wrench", 30, null);
     }
 
     // ─── getAllForEquipment ────────────────────────────────────────────────
@@ -141,11 +141,22 @@ class ProcedureServiceTest {
         given(equipmentService.getEntityById(EQ_ID)).willReturn(equipment);
         given(procedureRepository.save(procedure)).willReturn(procedure);
 
-        var request = new ProcedureRequest("Filter Change", "New desc", "Steps", null, 60);
+        var request = new ProcedureRequest("Filter Change", "New desc", "Steps", null, 60, null);
         var result = procedureService.update(EQ_ID, PROC_ID, request);
 
         assertThat(result.name()).isEqualTo("Filter Change");
         assertThat(result.intervalDays()).isEqualTo(60);
+        assertThat(result.active()).isTrue(); // omitted active means active
+    }
+
+    @Test
+    void update_withActiveFalse_disablesProcedure() {
+        given(equipmentService.getEntityById(EQ_ID)).willReturn(equipment);
+        given(procedureRepository.save(procedure)).willReturn(procedure);
+
+        var request = new ProcedureRequest("Filter Change", "New desc", "Steps", null, 60, false);
+
+        assertThat(procedureService.update(EQ_ID, PROC_ID, request).active()).isFalse();
     }
 
     @Test

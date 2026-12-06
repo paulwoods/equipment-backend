@@ -47,7 +47,7 @@ class ProcedureControllerTest {
 
     private ProcedureResponse sampleResponse() {
         return new ProcedureResponse(PROC_ID, "Oil Change", "Change engine oil",
-                "1. Drain oil\n2. Replace filter\n3. Fill new oil", null, 90);
+                "1. Drain oil\n2. Replace filter\n3. Fill new oil", null, 90, true);
     }
 
     @Test
@@ -120,7 +120,7 @@ class ProcedureControllerTest {
     @Test
     void update_withValidBody_returnsUpdatedProcedure() throws Exception {
         var updated = new ProcedureResponse(PROC_ID, "Full Oil Change", "Change engine oil",
-                "1. Drain oil", null, 90);
+                "1. Drain oil", null, 90, true);
         when(procedureService.update(eq(EQ_ID), eq(PROC_ID), any())).thenReturn(updated);
 
         String body = """

@@ -55,6 +55,7 @@ public class ProcedureService {
         existing.setSteps(request.steps());
         existing.setRequiredTools(request.requiredTools());
         existing.setIntervalDays(request.intervalDays());
+        existing.setActive(!Boolean.FALSE.equals(request.active()));
         return toResponse(procedureRepository.save(existing));
     }
 
@@ -71,11 +72,12 @@ public class ProcedureService {
         p.setSteps(request.steps());
         p.setRequiredTools(request.requiredTools());
         p.setIntervalDays(request.intervalDays());
+        p.setActive(!Boolean.FALSE.equals(request.active()));
         return p;
     }
 
     private ProcedureResponse toResponse(Procedure p) {
         return new ProcedureResponse(p.getId(), p.getName(), p.getDescription(),
-                p.getSteps(), p.getRequiredTools(), p.getIntervalDays());
+                p.getSteps(), p.getRequiredTools(), p.getIntervalDays(), p.isActive());
     }
 }

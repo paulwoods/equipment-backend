@@ -75,6 +75,7 @@ final class EquipmentMapper {
         procedure.setSteps(transfer.steps());
         procedure.setRequiredTools(transfer.requiredTools());
         procedure.setIntervalDays(transfer.intervalDays());
+        procedure.setActive(!Boolean.FALSE.equals(transfer.active()));
 
         if (transfer.history() != null) {
             for (PerformTransfer performTransfer : transfer.history()) {
@@ -117,7 +118,8 @@ final class EquipmentMapper {
                 p.getSteps(),
                 p.getRequiredTools(),
                 p.getIntervalDays(),
-                p.getHistory().stream().map(EquipmentMapper::toTransfer).toList()
+                p.getHistory().stream().map(EquipmentMapper::toTransfer).toList(),
+                p.isActive()
         );
     }
 

@@ -7,6 +7,7 @@ import com.mrpaulwoods.equipment.backend.repository.EquipmentRepository;
 import com.mrpaulwoods.equipment.backend.repository.ProcedureRepository;
 import com.mrpaulwoods.equipment.backend.util.DueDetails;
 import com.mrpaulwoods.equipment.backend.util.DueStatus;
+import com.mrpaulwoods.equipment.backend.util.EquipmentStatus;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -31,8 +32,9 @@ public class DashboardService {
         List<Equipment> equipment = equipmentRepository.findAllWithProcedures();
 
         return equipment.stream()
-                .filter(eq -> eq.getProcedures() != null)
+                .filter(eq -> eq.getProcedures() != null && eq.getStatus() != EquipmentStatus.DECOMMISSIONED)
                 .flatMap(eq -> eq.getProcedures().stream()
+                        .filter(Procedure::isActive)
                         .map(proc -> toDashboardItem(eq, proc)))
                 .sorted(Comparator.comparingInt(item ->
                         item.daysTillDue() != null ? item.daysTillDue() : Integer.MIN_VALUE))
